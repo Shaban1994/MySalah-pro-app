@@ -1,0 +1,290 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+
+
+
+
+
+<title>MY SALAH</title>
+<style>
+@font-face{font-family:"Readex";font-weight:300;src:url(fonts/readex-pro-arabic-300-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Readex";font-weight:400;src:url(fonts/readex-pro-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Readex";font-weight:500;src:url(fonts/readex-pro-arabic-500-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Readex";font-weight:600;src:url(fonts/readex-pro-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Readex";font-weight:300;src:url(fonts/readex-pro-latin-300-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Readex";font-weight:400;src:url(fonts/readex-pro-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Readex";font-weight:500;src:url(fonts/readex-pro-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Readex";font-weight:600;src:url(fonts/readex-pro-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+
+/* Layout: single phone column — wordmark bar, "next prayer" dial card, six-row day ledger, small settings sheet */
+:root{
+  --bg:#FFFFFF; --wash:#F6F4EE; --ink:#1E2328; --muted:#7A7F86; --line:#ECE9E1;
+  --accent:#B8913A; --accent-2:#E9D9AE; --accent-ink:#3B2D0E; --soft:#FBF6E8;
+  --font:"Readex","Segoe UI",Tahoma,system-ui,sans-serif;
+  color-scheme:light;
+}
+html[data-accent="blue"]{--wash:#F2F5FA;--line:#E4E9F1;--accent:#2F6FD6;--accent-2:#C9DAF6;--accent-ink:#0C2550;--soft:#EEF4FD}
+html[data-accent="green"]{--wash:#F1F6F3;--line:#E1EBE5;--accent:#2E8A63;--accent-2:#C6E4D5;--accent-ink:#0D3424;--soft:#EDF7F2}
+[hidden]{display:none!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55}
+body{padding:calc(env(safe-area-inset-top,0px) + 14px) max(18px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 28px) max(18px,env(safe-area-inset-left,0px))}
+.app{max-width:480px;margin-inline:auto;display:flex;flex-direction:column;gap:16px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:34px;height:34px}
+.word{font-weight:600;letter-spacing:.14em;font-size:1rem;direction:ltr}
+.word span{color:var(--accent)}
+.swatches{display:flex;gap:8px;align-items:center}
+.sw{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink)}
+.sw.gold{background:linear-gradient(135deg,#fff 50%,#B8913A 50%)}
+.sw.blue{background:linear-gradient(135deg,#fff 50%,#2F6FD6 50%)}
+.sw.green{background:linear-gradient(135deg,#fff 50%,#2E8A63 50%)}
+.dates{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.82rem;flex-wrap:wrap}
+
+.hero{background:var(--soft);border:1px solid var(--accent-2);border-radius:24px;padding:20px;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center}
+.hero .lbl{grid-column:1/-1;font-size:.8rem;color:var(--muted)}
+.hero .name{font-size:2.1rem;font-weight:600;line-height:1.2;color:var(--accent-ink)}
+.hero .cd{font-size:1.65rem;font-weight:500;direction:ltr;font-variant-numeric:tabular-nums;color:var(--accent)}
+.hero .at{grid-column:1/-1;font-size:.88rem;color:var(--muted)}
+.ring{grid-column:1/-1;height:6px;border-radius:6px;background:var(--accent-2);overflow:hidden;margin-top:8px}
+.ring i{display:block;height:100%;background:var(--accent);border-radius:6px;width:0;transition:width .6s}
+
+.list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg)}
+.row{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.ic{width:34px;height:34px;border-radius:12px;background:var(--wash);display:grid;place-items:center;color:var(--accent)}
+.ic svg{width:18px;height:18px}
+.row .p{font-weight:500;font-size:1.05rem}
+.row .sub{display:block;font-size:.74rem;color:var(--muted);font-weight:300;direction:rtl}
+.row .t{font-size:1.12rem;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row .t small{font-size:.72rem;color:var(--muted);font-weight:400;margin-inline-start:3px}
+.row.passed .p,.row.passed .t{color:var(--muted);font-weight:400}
+.row.next{background:var(--soft)}
+.row.next .t{color:var(--accent)}
+.tg{position:relative;width:44px;height:26px;border-radius:26px;background:var(--line);border:0;cursor:pointer;padding:0;transition:background .2s}
+.tg::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
+.tg[aria-pressed="true"]{background:var(--accent)}
+.tg[aria-pressed="true"]::after{transform:translateX(-18px)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.card{border:1px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.field{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.field label,.field .k{color:var(--ink);font-size:.92rem}
+.field small{display:block;color:var(--muted);font-size:.75rem}
+select{font:inherit;font-size:.85rem;color:var(--ink);background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:7px 10px;max-width:58%}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1;font:inherit;font-weight:500;border:0;border-radius:14px;padding:12px 14px;cursor:pointer;background:var(--accent);color:#fff;min-width:0}
+.btn.ghost{background:var(--wash);color:var(--ink)}
+.alert{border-radius:16px;padding:12px 14px;background:#FFF4F0;color:#8A3216;font-size:.86rem;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.alert .btn{flex:0 0 auto;background:#C2491F;padding:8px 12px;font-size:.82rem}
+.status{font-size:.8rem;color:var(--muted);text-align:center}
+.foot{font-size:.74rem;color:var(--muted);text-align:center;line-height:1.7}
+</style>
+
+
+<main class="app" dir="rtl" lang="ar">
+  <div class="bar">
+    <div class="brand">
+      <svg viewBox="22 30 64 52" aria-hidden="true"><mask id="bm" maskUnits="userSpaceOnUse" x="0" y="0" width="108" height="108"><rect width="108" height="108" fill="#fff"/><circle cx="58.6" cy="54.2" r="7.4" fill="#000"/></mask><path d="M37 75V52a17 17 0 0 1 34 0v23M31 75h46" fill="none" stroke="var(--accent)" stroke-width="4.6" stroke-linecap="round"/><circle cx="54" cy="58" r="8.4" fill="var(--accent)" mask="url(#bm)"/></svg>
+      <div class="word">MY <span>SALAH</span></div>
+    </div>
+    <div class="swatches" role="group" aria-label="ألوان التطبيق">
+      <button class="sw gold" data-c="gold" aria-label="أبيض وذهبي"></button>
+      <button class="sw blue" data-c="blue" aria-label="أبيض وأزرق"></button>
+      <button class="sw green" data-c="green" aria-label="أبيض وأخضر"></button>
+    </div>
+  </div>
+  <div class="dates"><span id="greg"></span><span id="hijri"></span></div>
+
+  <div class="alert" id="permAlert" hidden>
+    <span id="permTxt"></span>
+    <button class="btn" id="permBtn" type="button">السماح</button>
+  </div>
+
+  <section class="hero" aria-live="polite">
+    <span class="lbl" id="heroLbl">الوقت القادم · حلب</span>
+    <span class="name" id="heroName">—</span>
+    <span class="cd" id="heroCd">--:--:--</span>
+    <span class="at" id="heroAt"></span>
+    <div class="ring"><i id="ringBar"></i></div>
+  </section>
+
+  <section class="list" id="list" aria-label="مواقيت اليوم"></section>
+
+  <section class="card">
+    <div class="field">
+      <span class="k">تنبيه بعد ساعة<small>نغمة ثانية بعد ساعة من كل وقت</small></span>
+      <button class="tg" id="afterTg" type="button" aria-label="تنبيه بعد ساعة"></button>
+    </div>
+    <div class="field">
+      <label for="method">طريقة الحساب</label>
+      <select id="method">
+        <option value="ummalqura">أم القرى</option>
+        <option value="egypt">الهيئة المصرية</option>
+        <option value="mwl">رابطة العالم الإسلامي</option>
+        <option value="karachi">جامعة كراتشي</option>
+      </select>
+    </div>
+    <div class="btns">
+      <button class="btn" id="testBtn" type="button">تجربة النغمة</button>
+      <button class="btn ghost" id="resched" type="button">تحديث التنبيهات</button>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <p class="foot">مواقيت حلب (36.20° ش · 37.13° ق) بتوقيت سوريا UTC+3، والعصر على المذهب الشافعي.<br>قد تختلف دقيقة أو دقيقتين عن تقويم الأوقاف.</p>
+</main>
+
+<audio id="tone" src="tone.wav" preload="auto"></audio>
+<script src="capacitor.js"></script>
+<script>
+const LAT=36.2021, LNG=37.1343, TZ=3, DAYS_AHEAD=14;
+// isha value as string = minutes after maghrib (Umm al-Qura: 90, 120 in Ramadan)
+const METHODS={ummalqura:[18.5,"90"],egypt:[19.5,17.5],mwl:[18,17],karachi:[18,18]};
+const NAMES={fajr:"الفجر",sunrise:"الشروق",dhuhr:"الظهر",asr:"العصر",maghrib:"المغرب",isha:"العشاء"};
+const ORDER=["fajr","sunrise","dhuhr","asr","maghrib","isha"];
+const ICONS={
+ fajr:'<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 6v3M5.6 10.6l1.6 1.6M18.4 10.6l-1.6 1.6"/>',
+ sunrise:'<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 4v5M9.5 6.5 12 4l2.5 2.5"/>',
+ dhuhr:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ asr:'<circle cx="10" cy="10" r="3.5"/><path d="M10 2.5v1.5M2.5 10H4M4.7 4.7l1 1M15.3 4.7l-1 1M6 20h14a3.5 3.5 0 0 0-1.2-6.8 5 5 0 0 0-9.6 1.3A2.8 2.8 0 0 0 6 20z"/>',
+ maghrib:'<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 9V4M9.5 6.5 12 9l2.5-2.5"/>',
+ isha:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'
+};
+
+/* ---------- settings ---------- */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let S=Object.assign({accent:"gold",method:"ummalqura",after:true,on:{fajr:true,sunrise:true,dhuhr:true,asr:true,maghrib:true,isha:true}},store.get("mysalah",{}));
+if(!S.mq){S.method="ummalqura";S.mq=1}
+const save=()=>store.set("mysalah",S);
+
+/* ---------- astronomy ---------- */
+const rad=d=>d*Math.PI/180, deg=r=>r*180/Math.PI, fix=(a,b)=>{a=a-b*Math.floor(a/b);return a<0?a+b:a};
+function julian(y,m,d){if(m<=2){y--;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
+function sun(jd){const D=jd-2451545,g=fix(357.529+0.98560028*D,360),q=fix(280.459+0.98564736*D,360),
+  L=fix(q+1.915*Math.sin(rad(g))+0.020*Math.sin(rad(2*g)),360),e=23.439-0.00000036*D,
+  RA=fix(deg(Math.atan2(Math.cos(rad(e))*Math.sin(rad(L)),Math.cos(rad(L))))/15,24);
+  return{decl:deg(Math.asin(Math.sin(rad(e))*Math.sin(rad(L)))),eqt:q/15-RA}}
+function computeDay(y,m,d){
+  const jd=julian(y,m,d)-LNG/(15*24),[fa,ia]=METHODS[S.method];
+  const mid=t=>fix(12-sun(jd+t).eqt,24);
+  const angT=(a,t,ccw)=>{const s=sun(jd+t),n=mid(t),T=deg(Math.acos((-Math.sin(rad(a))-Math.sin(rad(s.decl))*Math.sin(rad(LAT)))/(Math.cos(rad(s.decl))*Math.cos(rad(LAT)))))/15;return n+(ccw?-T:T)};
+  const asrT=t=>{const s=sun(jd+t);return angT(-deg(Math.atan(1/(1+Math.tan(rad(Math.abs(LAT-s.decl)))))),t,false)};
+  const raw={fajr:angT(fa,5/24,true),sunrise:angT(0.833,6/24,true),dhuhr:mid(.5)+1/60,asr:asrT(13/24),maghrib:angT(0.833,18/24,false),isha:0};
+  if(typeof ia==="string"){let mins=Number(ia);try{if(new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{month:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(y,m-1,d)))==="9")mins=120}catch(e){}raw.isha=raw.maghrib+mins/60}else raw.isha=angT(ia,18/24,false);
+  const o={};for(const k of ORDER)o[k]=Math.round(fix(raw[k]+TZ-LNG/15,24)*60);return o;
+}
+/* Aleppo wall clock, independent of the phone's timezone setting */
+const aleppoNow=()=>new Date(Date.now()+TZ*3600e3);
+const parts=dt=>[dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate()];
+const absMs=(y,m,d,min)=>Date.UTC(y,m-1,d)+min*60000-TZ*3600e3;
+const fmtH=min=>{const f=fmt(min).split(' ');return `<bdi>${f[0]}</bdi><small>${f[1]}</small>`};
+const fmt=min=>{min=((min%1440)+1440)%1440;const h=Math.floor(min/60),m=min%60;return `${h%12||12}:${String(m).padStart(2,"0")} ${h<12?"ص":"م"}`};
+
+/* ---------- native bridge ---------- */
+const isNative=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const LN=isNative?(window.capacitorExports?window.capacitorExports.registerPlugin("LocalNotifications"):window.Capacitor.Plugins.LocalNotifications):null;
+const CHANNEL="mysalah_tone_v1";
+const $=id=>document.getElementById(id);
+const status=t=>$("status").textContent=t;
+
+async function ensureChannel(){
+  try{await LN.createChannel({id:CHANNEL,name:"MY SALAH",description:"نغمة المواقيت",importance:5,visibility:1,sound:"mysalah_tone.wav",vibration:true,lights:true,lightColor:"#B8913A"})}catch(e){}
+}
+async function checkPerms(){
+  if(!isNative)return true;
+  let disp="granted",exact="granted";
+  try{disp=(await LN.checkPermissions()).display}catch(e){}
+  try{exact=(await LN.checkExactNotificationSetting()).exact_alarm}catch(e){}
+  const al=$("permAlert");
+  if(disp!=="granted"){al.hidden=false;$("permTxt").textContent="اسمح بالإشعارات حتى تصلك نغمة المواقيت.";$("permBtn").onclick=async()=>{await LN.requestPermissions();refresh()};return false}
+  if(exact!=="granted"){al.hidden=false;$("permTxt").textContent="فعّل «المنبّهات والتذكيرات» لتصل النغمة في الدقيقة نفسها.";$("permBtn").onclick=async()=>{try{await LN.changeExactNotificationSetting()}catch(e){}};return true}
+  al.hidden=true;return true;
+}
+let scheduling=false;
+async function scheduleAll(){
+  if(!isNative){status("معاينة على المتصفح · التنبيهات تعمل داخل تطبيق الهاتف");return}
+  if(scheduling)return;scheduling=true;
+  try{
+    if(!(await checkPerms())){status("التنبيهات متوقفة حتى تسمح بالإشعارات");return}
+    await ensureChannel();
+    const pend=await LN.getPending();
+    if(pend.notifications.length)await LN.cancel({notifications:pend.notifications.map(n=>({id:n.id}))});
+    const now=Date.now(), base=aleppoNow(), list=[];
+    for(let i=0;i<DAYS_AHEAD;i++){
+      const dt=new Date(Date.UTC(base.getUTCFullYear(),base.getUTCMonth(),base.getUTCDate()+i)), [y,m,d]=parts(dt), t=computeDay(y,m,d);
+      ORDER.forEach((k,j)=>{
+        if(!S.on[k])return;
+        const at=absMs(y,m,d,t[k]), idBase=i*20+j*2+1;
+        const common={channelId:CHANNEL,sound:"mysalah_tone.wav",smallIcon:"ic_stat_mysalah",iconColor:"#B8913A"};
+        if(at>now)list.push({...common,id:idBase,title:NAMES[k],body:fmt(t[k]),schedule:{at:new Date(at),allowWhileIdle:true}});
+        if(S.after&&at+3600e3>now)list.push({...common,id:idBase+1,title:NAMES[k]+" · +1",body:fmt(t[k]+60),schedule:{at:new Date(at+3600e3),allowWhileIdle:true}});
+      });
+    }
+    if(list.length)await LN.schedule({notifications:list});
+    const stamp=new Intl.DateTimeFormat("ar-SY",{day:"numeric",month:"long",timeZone:"UTC"}).format(new Date(base.getTime()+(DAYS_AHEAD-1)*864e5));
+    status(`${list.length} تنبيهاً مجدولاً حتى ${stamp} · تتجدد عند فتح التطبيق`);
+  }catch(e){status("تعذّرت الجدولة: "+(e&&e.message||e))}
+  finally{scheduling=false}
+}
+
+/* ---------- UI ---------- */
+let today=null,todayKey="",lastSig="";
+function setAccent(c){S.accent=c;document.documentElement.dataset.accent=c;document.querySelectorAll(".sw").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===c?"true":"false"))}
+function renderList(nextKey,nowMin){
+  const el=$("list");el.innerHTML="";
+  for(const k of ORDER){
+    const r=document.createElement("div");
+    r.className="row"+(k===nextKey?" next":"")+(today[k]<=nowMin&&k!==nextKey?" passed":"");
+    r.innerHTML=`<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg></span>
+      <span class="p">${NAMES[k]}${S.after&&S.on[k]?`<span class="sub">ونغمة ${fmt(today[k]+60)}</span>`:""}</span>
+      <span class="t">${fmtH(today[k])}</span>`;
+    const b=document.createElement("button");b.className="tg";b.type="button";b.id="tg-"+k;
+    b.setAttribute("aria-label","تنبيه "+NAMES[k]);b.setAttribute("aria-pressed",S.on[k]?"true":"false");
+    b.onclick=()=>{S.on[k]=!S.on[k];save();lastSig="";tick();scheduleAll()};
+    r.appendChild(b);el.appendChild(r);
+  }
+}
+function renderDates(t){
+  try{$("greg").textContent=new Intl.DateTimeFormat("ar-SY",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}).format(t)}catch(e){}
+  try{$("hijri").textContent=new Intl.DateTimeFormat("ar-SY-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(t)}catch(e){}
+}
+function tick(){
+  const t=aleppoNow(),[y,m,d]=parts(t),key=`${y}-${m}-${d}`;
+  if(key!==todayKey){todayKey=key;today=computeDay(y,m,d);renderDates(t);lastSig="";if(isNative)scheduleAll()}
+  const nowSec=t.getUTCHours()*3600+t.getUTCMinutes()*60+t.getUTCSeconds(),nowMin=Math.floor(nowSec/60);
+  let nextKey=ORDER.find(k=>today[k]*60>nowSec),target,prev,lbl="الوقت القادم · حلب";
+  if(nextKey){target=today[nextKey]*60;const i=ORDER.indexOf(nextKey);prev=i?today[ORDER[i-1]]*60:(today.isha-1440)*60}
+  else{const tm=new Date(Date.UTC(y,m-1,d+1));nextKey="fajr";target=computeDay(...parts(tm)).fajr*60+86400;prev=today.isha*60;lbl="فجر الغد · حلب"}
+  const left=target-nowSec;
+  $("heroLbl").textContent=lbl;$("heroName").textContent=NAMES[nextKey];
+  $("heroCd").textContent=[Math.floor(left/3600),Math.floor(left%3600/60),left%60].map(n=>String(n).padStart(2,"0")).join(":");
+  $("heroAt").textContent="عند "+fmt(Math.round(target/60));
+  $("ringBar").style.width=Math.max(2,Math.min(100,(nowSec-prev)/(target-prev)*100))+"%";
+  const sig=key+nextKey+nowMin+S.after;
+  if(sig!==lastSig){lastSig=sig;renderList(lbl.startsWith("فجر الغد")?null:nextKey,nowMin)}
+}
+
+/* ---------- wire up ---------- */
+document.documentElement.dataset.accent=S.accent;setAccent(S.accent);
+document.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{setAccent(b.dataset.c);save()});
+$("method").value=S.method;
+$("method").onchange=()=>{S.method=$("method").value;save();todayKey="";tick();scheduleAll()};
+const afterTg=$("afterTg");afterTg.setAttribute("aria-pressed",S.after?"true":"false");
+afterTg.onclick=()=>{S.after=!S.after;save();afterTg.setAttribute("aria-pressed",S.after?"true":"false");lastSig="";tick();scheduleAll()};
+$("resched").onclick=scheduleAll;
+$("testBtn").onclick=async()=>{
+  if(isNative){try{await ensureChannel();await LN.schedule({notifications:[{id:999,title:"MY SALAH",body:"تجربة النغمة",channelId:CHANNEL,sound:"mysalah_tone.wav",smallIcon:"ic_stat_mysalah",iconColor:"#B8913A",schedule:{at:new Date(Date.now()+5000),allowWhileIdle:true}}]});status("ستصلك نغمة تجريبية بعد 5 ثوانٍ، جرّب إغلاق التطبيق")}catch(e){status("تعذّر الإرسال: "+(e.message||e))}}
+  else{try{const a=$("tone");a.currentTime=0;await a.play()}catch(e){}}
+};
+async function refresh(){await checkPerms();scheduleAll()}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){todayKey="";tick()}});
+tick();setInterval(tick,1000);
+if(isNative){(async()=>{try{const p=await LN.checkPermissions();if(p.display!=="granted")await LN.requestPermissions()}catch(e){}refresh()})()}else status("معاينة على المتصفح · التنبيهات تعمل داخل تطبيق الهاتف");
+</script>
+
+
+
+</body></html>

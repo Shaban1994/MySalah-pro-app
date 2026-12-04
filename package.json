@@ -1,0 +1,17 @@
+{
+  "name": "mysalah-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MY SALAH - مواقيت الصلاة وتنبيهاتها",
+  "scripts": {
+    "sync": "cp node_modules/@capacitor/core/dist/capacitor.js www/capacitor.js && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/local-notifications": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}

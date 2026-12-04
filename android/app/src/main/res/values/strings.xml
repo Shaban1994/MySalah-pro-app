@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MY SALAH</string>
+    <string name="title_activity_main">MY SALAH</string>
+    <string name="package_name">com.shaban.mysalah</string>
+    <string name="custom_url_scheme">com.shaban.mysalah</string>
+</resources>

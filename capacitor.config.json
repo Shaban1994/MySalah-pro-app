@@ -1,0 +1,15 @@
+{
+  "appId": "com.shaban.mysalah",
+  "appName": "MY SALAH",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#FFFFFF"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_mysalah",
+      "iconColor": "#B8913A",
+      "sound": "mysalah_tone.wav"
+    }
+  }
+}
